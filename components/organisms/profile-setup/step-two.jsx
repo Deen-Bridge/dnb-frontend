@@ -132,7 +132,7 @@ export default function StepTwo({ data, setData, onNext, onPrev, className }) {
 
             <div className="grid gap-4">
                 <div className="grid gap-2">
-                    <Label className="text-md font-stretch-125%">Gender</Label>
+                    <p aria-hidden="true" className="text-md font-medium leading-none font-stretch-125%">Gender</p>
                     <fieldset className="m-0 p-0 border-0">
                         <legend className="sr-only">Gender</legend>
                         <RadioGroup
@@ -153,7 +153,7 @@ export default function StepTwo({ data, setData, onNext, onPrev, className }) {
                 </div>
 
                 <div className="grid gap-2">
-                    <Label className="text-md font-stretch-125%">Islamic Interests</Label>
+                    <p aria-hidden="true" className="text-md font-medium leading-none font-stretch-125%">Islamic Interests</p>
                     <fieldset className="m-0 p-0 border-0">
                         <legend className="sr-only">Islamic Interests</legend>
                         <div className="grid grid-cols-2 gap-2">
@@ -174,13 +174,13 @@ export default function StepTwo({ data, setData, onNext, onPrev, className }) {
                 <div className="sm:flex sm:justify-between">
                     {/* Country Dropdown */}
                     <div className="grid gap-2">
-                        <Label className="text-md font-stretch-125%">Country</Label>
+                        <Label htmlFor="profile-country" className="text-md font-stretch-125%">Country</Label>
                         <Select
                             value={localData.country || user?.country}
                             onValueChange={val => setLocalData(prev => ({ ...prev, country: val }))}
                             required
                         >
-                            <SelectTrigger aria-label="Country">
+                            <SelectTrigger id="profile-country" aria-label="Country">
                                 <SelectValue placeholder="Select country" />
                             </SelectTrigger>
                             <SelectContent>
@@ -192,13 +192,13 @@ export default function StepTwo({ data, setData, onNext, onPrev, className }) {
                     </div>
                     {/* Language Dropdown */}
                     <div className="grid gap-2">
-                        <Label className="text-md font-stretch-125%">Language</Label>
+                        <Label htmlFor="profile-language" className="text-md font-stretch-125%">Language</Label>
                         <Select
                             value={localData.language || user?.language}
                             onValueChange={val => setLocalData(prev => ({ ...prev, language: val }))}
                             required
                         >
-                            <SelectTrigger aria-label="Language">
+                            <SelectTrigger id="profile-language" aria-label="Language">
                                 <SelectValue placeholder="Select language" />
                             </SelectTrigger>
                             <SelectContent>

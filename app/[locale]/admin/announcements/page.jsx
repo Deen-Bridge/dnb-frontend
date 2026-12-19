@@ -33,7 +33,7 @@ import {
   Italic,
   List,
   ListOrdered,
-  Link,
+  Link as LinkIcon,
   Eye,
   Send,
   Clock,
@@ -138,7 +138,7 @@ function RichTextToolbar({ onCommand, onLink }) {
         title="Insert Link"
         onClick={onLink}
       >
-        <Link className="h-4 w-4" />
+        <LinkIcon className="h-4 w-4" />
       </Button>
     </div>
   );
@@ -430,12 +430,13 @@ export default function AnnouncementsPage() {
                 <CardContent className="space-y-4">
                   <div className="flex items-center justify-between">
                     <div className="space-y-1">
-                      <Label className={cn(poppins_500.className)}>Send Immediately</Label>
+                      <Label htmlFor="announcement-send-now" className={cn(poppins_500.className)}>Send Immediately</Label>
                       <p className="text-xs text-muted-foreground">
                         {form.sendNow ? "Announcement will be sent right away" : "Schedule for later"}
                       </p>
                     </div>
                     <Switch
+                      id="announcement-send-now"
                       checked={form.sendNow}
                       onCheckedChange={(checked) => updateForm("sendNow", checked)}
                     />
@@ -443,8 +444,9 @@ export default function AnnouncementsPage() {
                   {!form.sendNow && (
                     <div className="flex gap-3">
                       <div className="flex-1">
-                        <Label className="text-xs">Date</Label>
+                        <Label htmlFor="announcement-date" className="text-xs">Date</Label>
                         <Input
+                          id="announcement-date"
                           type="date"
                           value={form.scheduledDate}
                           onChange={(e) => updateForm("scheduledDate", e.target.value)}
@@ -452,8 +454,9 @@ export default function AnnouncementsPage() {
                         />
                       </div>
                       <div className="flex-1">
-                        <Label className="text-xs">Time</Label>
+                        <Label htmlFor="announcement-time" className="text-xs">Time</Label>
                         <Input
+                          id="announcement-time"
                           type="time"
                           value={form.scheduledTime}
                           onChange={(e) => updateForm("scheduledTime", e.target.value)}

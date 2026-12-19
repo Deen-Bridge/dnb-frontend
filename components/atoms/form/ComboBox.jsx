@@ -21,6 +21,7 @@ import { CATEGORY_GROUPS } from "@/lib/categories";
 
 export default function CategoryCombobox({ category, setCategory, id }) {
   const [open, setOpen] = React.useState(false);
+  const listId = React.useId();
 
   return (
 
@@ -31,6 +32,7 @@ export default function CategoryCombobox({ category, setCategory, id }) {
           variant="outline"
           role="combobox"
           aria-expanded={open}
+          aria-controls={listId}
           aria-label="Select category"
           className="w-full justify-between text-muted-foreground hover:bg-transparent"
         >
@@ -38,7 +40,7 @@ export default function CategoryCombobox({ category, setCategory, id }) {
           <ChevronsUpDown className="opacity-50 h-4 w-4 ml-2" />
         </Button>
       </PopoverTrigger>
-      <PopoverContent className="w-[280px] p-0">
+      <PopoverContent id={listId} className="w-[280px] p-0">
         <Command>
 <CommandInput placeholder="Search category..." aria-label="Search categories" className="h-9" />
           <CommandList>
