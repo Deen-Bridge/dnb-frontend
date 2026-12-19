@@ -39,6 +39,7 @@ import {
 import { cn } from "@/lib/utils";
 import { adminToastSuccess, adminToastError } from "@/lib/utils/admin-toast";
 import { poppins_400, poppins_500, poppins_600 } from "@/lib/config/font.config";
+import { logger } from "@/lib/logger";
 
 // Preset accent colors
 const ACCENT_COLORS = [
@@ -111,7 +112,7 @@ export default function BrandingSettingsPage() {
         emailLogo: "https://example.com/uploaded-logo.png",
       }));
     } catch (error) {
-      console.error("Upload failed:", error);
+      logger.error("Upload failed:", error?.message);
       adminToastError({
         title: "Failed to upload logo. Please try again.",
         action: { label: "Retry", onClick: () => handleLogoUpload(e) },
@@ -203,14 +204,14 @@ export default function BrandingSettingsPage() {
           <CardContent className="space-y-6">
             {/* Banner Theme */}
             <div className="space-y-3">
-              <Label>Banner Style</Label>
+              <Label htmlFor="banner-theme">Banner Style</Label>
               <Select
                 value={settings.bannerTheme}
                 onValueChange={(value) =>
                   setSettings((prev) => ({ ...prev, bannerTheme: value }))
                 }
               >
-                <SelectTrigger>
+                <SelectTrigger id="banner-theme">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -222,14 +223,14 @@ export default function BrandingSettingsPage() {
 
             {/* Toast Theme */}
             <div className="space-y-3">
-              <Label>Toast Style</Label>
+              <Label htmlFor="toast-theme">Toast Style</Label>
               <Select
                 value={settings.toastTheme}
                 onValueChange={(value) =>
                   setSettings((prev) => ({ ...prev, toastTheme: value }))
                 }
               >
-                <SelectTrigger>
+                <SelectTrigger id="toast-theme">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -242,8 +243,8 @@ export default function BrandingSettingsPage() {
             {/* Accent Color Selection */}
             {(settings.bannerTheme === "accent" || settings.toastTheme === "accent") && (
               <div className="space-y-3">
-                <Label>Accent Color</Label>
-                <div className="flex flex-wrap gap-2">
+                <p id="accent-color-label" className="text-sm font-medium leading-none">Accent Color</p>
+                <div role="group" aria-labelledby="accent-color-label" className="flex flex-wrap gap-2">
                   {ACCENT_COLORS.map((color) => (
                     <button
                       key={color.value}
@@ -258,6 +259,8 @@ export default function BrandingSettingsPage() {
                           : "border-transparent hover:scale-110"
                       )}
                       title={color.name}
+                      aria-label={color.name}
+                      aria-pressed={settings.accentColor === color.value}
                     />
                   ))}
                 </div>
@@ -283,7 +286,7 @@ export default function BrandingSettingsPage() {
           <CardContent className="space-y-4">
             {/* Current Logo */}
             <div className="space-y-2">
-              <Label>Current Logo</Label>
+              <p className="text-sm font-medium leading-none">Current Logo</p>
               <div className="rounded-lg border border-dashed p-4 bg-muted/50">
                 {previewLogo || settings.emailLogo ? (
                   <div className="flex items-center justify-between">
@@ -315,9 +318,10 @@ export default function BrandingSettingsPage() {
 
             {/* Upload Button */}
             <div className="space-y-2">
-              <Label>Upload New Logo</Label>
+              <Label htmlFor="email-logo">Upload New Logo</Label>
               <div className="flex items-center gap-3">
                 <Input
+                  id="email-logo"
                   type="file"
                   accept="image/*"
                   onChange={handleLogoUpload}
@@ -348,7 +352,7 @@ export default function BrandingSettingsPage() {
         <CardContent className="space-y-6">
           {/* Banner Preview */}
           <div className="space-y-2">
-            <Label>Banner Preview</Label>
+            <p className="text-sm font-medium leading-none">Banner Preview</p>
             <div
               className={cn(
                 "rounded-lg p-4 text-white",
@@ -371,7 +375,7 @@ export default function BrandingSettingsPage() {
 
           {/* Toast Preview */}
           <div className="space-y-2">
-            <Label>Toast Preview</Label>
+            <p className="text-sm font-medium leading-none">Toast Preview</p>
             <div className="flex justify-end">
               <div
                 className={cn(
@@ -394,7 +398,7 @@ export default function BrandingSettingsPage() {
 
           {/* Email Preview */}
           <div className="space-y-2">
-            <Label>Email Header Preview</Label>
+            <p className="text-sm font-medium leading-none">Email Header Preview</p>
             <div className="rounded-lg border bg-white p-6">
               <div className="flex items-center justify-center border-b pb-4 mb-4">
                 {previewLogo || settings.emailLogo ? (

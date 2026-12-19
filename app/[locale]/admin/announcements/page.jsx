@@ -33,7 +33,7 @@ import {
   Italic,
   List,
   ListOrdered,
-  Link,
+  Link as LinkIcon,
   Eye,
   Send,
   Clock,
@@ -52,6 +52,7 @@ import { poppins_400, poppins_500, poppins_600 } from "@/lib/config/font.config"
 import { AnnouncementAnalytics } from "@/components/admin/announcement-analytics";
 import { toast } from "sonner";
 import { sanitizeAnnouncementHtml, sanitizeAnnouncementUrl } from "@/lib/security/sanitize-announcement-html";
+import { logger } from "@/lib/logger";
 
 const DRAFT_KEY = "dnb-announcement-draft";
 
@@ -79,7 +80,7 @@ function loadDraft() {
     const raw = localStorage.getItem(DRAFT_KEY);
     return raw ? JSON.parse(raw) : null;
   } catch (error) {
-    console.warn("Unable to load the saved announcement draft:", error);
+    logger.warn("Unable to load the saved announcement draft:", error?.message);
     return null;
   }
 }
@@ -89,7 +90,7 @@ function saveDraft(data) {
   try {
     localStorage.setItem(DRAFT_KEY, JSON.stringify({ ...data, savedAt: new Date().toISOString() }));
   } catch (error) {
-    console.error("Unable to save the announcement draft:", error);
+    logger.error("Unable to save the announcement draft:", error?.message);
     return false;
   }
   return true;
@@ -100,7 +101,7 @@ function clearDraft() {
   try {
     localStorage.removeItem(DRAFT_KEY);
   } catch (error) {
-    console.error("Unable to remove the saved announcement draft:", error);
+    logger.error("Unable to remove the saved announcement draft:", error?.message);
     return false;
   }
   return true;
@@ -137,7 +138,7 @@ function RichTextToolbar({ onCommand, onLink }) {
         title="Insert Link"
         onClick={onLink}
       >
-        <Link className="h-4 w-4" />
+        <LinkIcon className="h-4 w-4" />
       </Button>
     </div>
   );
@@ -429,12 +430,13 @@ export default function AnnouncementsPage() {
                 <CardContent className="space-y-4">
                   <div className="flex items-center justify-between">
                     <div className="space-y-1">
-                      <Label className={cn(poppins_500.className)}>Send Immediately</Label>
+                      <Label htmlFor="announcement-send-now" className={cn(poppins_500.className)}>Send Immediately</Label>
                       <p className="text-xs text-muted-foreground">
                         {form.sendNow ? "Announcement will be sent right away" : "Schedule for later"}
                       </p>
                     </div>
                     <Switch
+                      id="announcement-send-now"
                       checked={form.sendNow}
                       onCheckedChange={(checked) => updateForm("sendNow", checked)}
                     />
@@ -442,8 +444,9 @@ export default function AnnouncementsPage() {
                   {!form.sendNow && (
                     <div className="flex gap-3">
                       <div className="flex-1">
-                        <Label className="text-xs">Date</Label>
+                        <Label htmlFor="announcement-date" className="text-xs">Date</Label>
                         <Input
+                          id="announcement-date"
                           type="date"
                           value={form.scheduledDate}
                           onChange={(e) => updateForm("scheduledDate", e.target.value)}
@@ -451,8 +454,9 @@ export default function AnnouncementsPage() {
                         />
                       </div>
                       <div className="flex-1">
-                        <Label className="text-xs">Time</Label>
+                        <Label htmlFor="announcement-time" className="text-xs">Time</Label>
                         <Input
+                          id="announcement-time"
                           type="time"
                           value={form.scheduledTime}
                           onChange={(e) => updateForm("scheduledTime", e.target.value)}

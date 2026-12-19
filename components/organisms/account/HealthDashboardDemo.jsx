@@ -6,7 +6,7 @@ import {
   Bar,
   BarChart,
   CartesianGrid,
-  Label,
+  Label as ChartLabel,
   LabelList,
   Line,
   LineChart,
@@ -204,13 +204,13 @@ export default function SecurityPage() {
                   strokeDasharray="3 3"
                   strokeWidth={1}
                 >
-                  <Label
+                  <ChartLabel
                     position="insideBottomLeft"
                     value="Average Steps"
                     offset={10}
                     fill="var(--color-accent)"
                   />
-                  <Label
+                  <ChartLabel
                     position="insideTopLeft"
                     value="12,343"
                     className="text-lg"

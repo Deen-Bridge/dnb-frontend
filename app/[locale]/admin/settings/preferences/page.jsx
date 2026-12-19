@@ -159,12 +159,12 @@ export default function AdminPreferencesPage() {
           </CardHeader>
           <CardContent>
             <div className="space-y-2">
-              <Label>Post-login destination</Label>
+              <Label htmlFor="landing-page">Post-login destination</Label>
               <Select
                 value={prefs.defaultLandingPage}
                 onValueChange={(v) => updatePref("defaultLandingPage", v)}
               >
-                <SelectTrigger className="w-full">
+                <SelectTrigger id="landing-page" className="w-full">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -192,12 +192,12 @@ export default function AdminPreferencesPage() {
           </CardHeader>
           <CardContent>
             <div className="space-y-2">
-              <Label>Timezone</Label>
+              <Label htmlFor="timezone-override">Timezone</Label>
               <Select
                 value={prefs.timezone}
                 onValueChange={(v) => updatePref("timezone", v)}
               >
-                <SelectTrigger className="w-full">
+                <SelectTrigger id="timezone-override" className="w-full">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -226,12 +226,13 @@ export default function AdminPreferencesPage() {
           <CardContent>
             <div className="flex items-center justify-between">
               <div className="space-y-0.5">
-                <Label>Enable media blur</Label>
+                <Label htmlFor="media-blur-default">Enable media blur</Label>
                 <p className="text-sm text-muted-foreground">
                   Sensitive images will be blurred until clicked
                 </p>
               </div>
               <Switch
+                id="media-blur-default"
                 checked={prefs.mediaBlurDefault}
                 onCheckedChange={(v) => updatePref("mediaBlurDefault", v)}
               />

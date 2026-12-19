@@ -2,10 +2,11 @@
 
 import { useEffect } from "react";
 import ErrorBoundaryUI from "@/components/molecules/errors/ErrorBoundaryUI";
+import { logger } from "@/lib/logger";
 
 export default function AdminError({ error, reset }) {
   useEffect(() => {
-    console.error("Admin area error:", error);
+    logger.error("Admin area error:", error);
   }, [error]);
 
   return (

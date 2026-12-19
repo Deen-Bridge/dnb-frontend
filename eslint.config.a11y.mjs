@@ -1,3 +1,4 @@
+import tsParser from "@typescript-eslint/parser";
 import jsxA11y from "eslint-plugin-jsx-a11y";
 import nextPlugin from "@next/eslint-plugin-next";
 import reactHooks from "eslint-plugin-react-hooks";
@@ -22,7 +23,22 @@ export default [
     ],
   },
   {
-    files: ["components/**/*.{js,mjs,jsx}", "app/**/*.{js,mjs,jsx}"],
+    files: ["components/**/*.{js,mjs,jsx,ts,tsx}", "app/**/*.{js,mjs,jsx,ts,tsx}"],
+    // #551 - jsx-a11y only inspects elements it recognises. Tell it what the
+    // shared components render, or labels, images, links and buttons built
+    // with them are never checked.
+    settings: {
+      "jsx-a11y": {
+        components: {
+          Image: "img",
+          Link: "a",
+          Button: "button",
+          Input: "input",
+          Textarea: "textarea",
+          Label: "label",
+        },
+      },
+    },
     linterOptions: {
       reportUnusedDisableDirectives: "off",
     },
@@ -60,6 +76,15 @@ export default [
     plugins: { "jsx-a11y": jsxA11y, "@next/next": nextPlugin, "react-hooks": reactHooks },
     rules: {
       ...jsxA11y.configs.recommended.rules,
+      // next/link takes `href`, which this rule has to be told about.
+      "jsx-a11y/anchor-is-valid": [
+        "error",
+        { components: ["Link"], specialLink: ["href"] },
+      ],
     },
+  },
+  {
+    files: ["components/**/*.{ts,tsx}", "app/**/*.{ts,tsx}"],
+    languageOptions: { parser: tsParser },
   },
 ];

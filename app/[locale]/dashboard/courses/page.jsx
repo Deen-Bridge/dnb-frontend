@@ -26,6 +26,7 @@ import {
   sortCourses,
 } from "@/lib/categories";
 import { cn } from "@/lib/utils";
+import { logger } from "@/lib/logger";
 
 const CourseGridSkeleton = () => (
   <CardGrid>
@@ -69,7 +70,7 @@ const CoursesPageContent = () => {
         setCourses(response);
       }
     } catch (err) {
-      console.error("[CoursesPage] Failed to load courses:", err);
+      logger.error("[CoursesPage] Failed to load courses:", err?.message);
       setError(true);
     } finally {
       setLoading(false);

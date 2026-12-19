@@ -40,8 +40,8 @@ export default function BulkCoursePublishDialog({ open, onOpenChange, courses, o
 
         {needsConfirmation && (
           <div className="space-y-2">
-            <Label>Type <span className="font-bold">PUBLISH</span> to confirm</Label>
-            <Input value={confirmation} onChange={(e) => setConfirmation(e.target.value)} placeholder="PUBLISH" />
+            <Label htmlFor="publish-confirmation">Type <span className="font-bold">PUBLISH</span> to confirm</Label>
+            <Input id="publish-confirmation" value={confirmation} onChange={(e) => setConfirmation(e.target.value)} placeholder="PUBLISH" />
           </div>
         )}
 

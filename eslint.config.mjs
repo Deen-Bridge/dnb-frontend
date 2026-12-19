@@ -42,6 +42,14 @@ const eslintConfig = [
       "@typescript-eslint/no-explicit-any": "warn",
     },
   },
+  {
+    // #508 - route code logs through `lib/logger`, which drops development
+    // noise in production and documents what must never be logged.
+    files: ["app/[[]locale]/**/*.{js,jsx,ts,tsx}"],
+    rules: {
+      "no-console": "error",
+    },
+  },
 ];
 
 export default eslintConfig;

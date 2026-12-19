@@ -5,6 +5,7 @@ import { fetchUserConversations } from "@/lib/actions/messages/fetchConversation
 import { usePathname } from "next/navigation";
 import { useAuth } from "@/hooks/useAuth";
 import Loader from "@/components/molecules/loaders/rootLoader";
+import { logger } from "@/lib/logger";
 export default function Layout({ children }) {
   const [hasConversations, setHasConversations] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
@@ -20,7 +21,7 @@ export default function Layout({ children }) {
         const conversations = await fetchUserConversations(user._id);
         setHasConversations(conversations.length > 0);
       } catch (error) {
-        console.log("Error fetching conversations:", error);
+        logger.error("Error fetching conversations:", error?.message);
         setHasConversations(false);
       } finally {
         setIsLoading(false);

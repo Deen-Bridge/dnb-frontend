@@ -33,6 +33,7 @@ import {
   readBookProgress,
   saveBookProgress,
 } from "./bookProgress";
+import { logger } from "@/lib/logger";
 
 const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
 const MIN_SCALE = 0.5;
@@ -167,7 +168,7 @@ const BookReaderClient = ({ book }) => {
         setPageNumber(startPage);
         setResumeBanner(saved && startPage > 1 ? startPage : null);
       } catch (error) {
-        console.error("Error loading PDF document:", error);
+        logger.error("Error loading PDF document:", error?.message);
         if (!cancelled) {
           setPdfError(
             error?.message ||
@@ -235,7 +236,7 @@ const BookReaderClient = ({ book }) => {
         }
       } catch (error) {
         if (!cancelled) {
-          console.error("Error rendering page:", error);
+          logger.error("Error rendering page:", error?.message);
           setPdfError("Failed to render this page.");
         }
       } finally {

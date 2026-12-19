@@ -24,6 +24,13 @@ errors before merging.
 
 ## What the a11y gate covers
 
+The gate lints `.js`, `.jsx`, `.ts` and `.tsx` under `components/` and `app/`.
+`jsx-a11y` only checks elements it recognises, so the config maps the shared
+components (`Image`, `Link`, `Button`, `Input`, `Textarea`, `Label`) to what
+they render. Import a same-named thing that is not one of these under a clearer
+name (for example `Link as LinkIcon`, `Label as ChartLabel`). When adding a
+shared form or media component, add it to that map.
+
 The gate runs the full `jsx-a11y/recommended` rule set. After the WCAG pass the
 tree is clean. Representative fixes include:
 

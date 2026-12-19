@@ -556,8 +556,9 @@ export default function IntegrationsPage() {
           </DialogHeader>
           <div className="space-y-4 py-4">
             <div className="space-y-2">
-              <Label>Key Name</Label>
+              <Label htmlFor="api-key-name">Key Name</Label>
               <Input
+                id="api-key-name"
                 placeholder="e.g., Production API Key"
                 value={newKeyName}
                 onChange={(e) => setNewKeyName(e.target.value)}
@@ -603,8 +604,9 @@ export default function IntegrationsPage() {
           </DialogHeader>
           <div className="space-y-4 py-4">
             <div className="space-y-2">
-              <Label>Endpoint URL</Label>
+              <Label htmlFor="webhook-url">Endpoint URL</Label>
               <Input
+                id="webhook-url"
                 placeholder="https://example.com/webhooks"
                 value={newWebhook.url}
                 onChange={(e) =>
@@ -613,8 +615,8 @@ export default function IntegrationsPage() {
               />
             </div>
             <div className="space-y-2">
-              <Label>Events to Subscribe</Label>
-              <div className="grid grid-cols-2 gap-2 max-h-48 overflow-y-auto p-2 border rounded-lg">
+              <p id="webhook-events-label" className="text-sm font-medium leading-none">Events to Subscribe</p>
+              <div role="group" aria-labelledby="webhook-events-label" className="grid grid-cols-2 gap-2 max-h-48 overflow-y-auto p-2 border rounded-lg">
                 {WEBHOOK_EVENTS.map((event) => (
                   <div key={event.id} className="flex items-center gap-2">
                     <Checkbox
