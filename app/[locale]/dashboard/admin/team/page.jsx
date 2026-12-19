@@ -52,6 +52,7 @@ import {
   poppins_500,
   poppins_600,
 } from "@/lib/config/font.config";
+import { logger } from "@/lib/logger";
 
 const tierBadge = {
   [TIERS.SUPER_ADMIN]: "bg-secondary/10 text-secondary border-secondary/20",
@@ -103,7 +104,7 @@ function InviteDialog({ open, onClose, onCreateInvite }) {
       const result = await onCreateInvite({ email: email.trim() || undefined, tier });
       setInvite(result);
     } catch (err) {
-      console.error("Failed to create invite:", err);
+      logger.error("Failed to create invite:", err?.message);
     } finally {
       setIsCreating(false);
     }
@@ -115,7 +116,7 @@ function InviteDialog({ open, onClose, onCreateInvite }) {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      console.error("Clipboard unavailable");
+      logger.warn("Clipboard unavailable");
     }
   };
 

@@ -11,6 +11,7 @@ import {
     poppins_500,
     poppins_600,
 } from "@/lib/config/font.config";
+import { logger } from "@/lib/logger";
 
 export default async function Page({ params }) {
     const { spacesid } = await params;
@@ -18,7 +19,7 @@ export default async function Page({ params }) {
     try {
         space = await getSpaceById(spacesid);
     } catch (err) {
-        console.log("Error fetching space:", err);
+        logger.error("Error fetching space:", err?.message);
         return notFound();
     }
     if (!space) return notFound();

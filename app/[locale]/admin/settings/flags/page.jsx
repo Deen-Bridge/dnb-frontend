@@ -185,7 +185,7 @@ export default function FeatureFlagsPage() {
       setFlags((prev) =>
         prev.map((f) => (f.id === flagId ? { ...f, enabled: currentState } : f))
       );
-      console.error("Failed to toggle flag:", error);
+      logger.error("Failed to toggle flag:", error?.message);
     } finally {
       setLoadingFlags((prev) => ({ ...prev, [flagId]: false }));
     }
@@ -540,6 +540,7 @@ export default function FeatureFlagsPage() {
             <pre className="text-sm overflow-x-auto">
               <code>{`// Import the hook
 import { useFeatureFlag } from "@/hooks/useFeatureFlag";
+import { logger } from "@/lib/logger";
 
 // Use in your component
 function MyComponent() {

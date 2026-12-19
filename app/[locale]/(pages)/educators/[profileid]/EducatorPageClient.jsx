@@ -32,6 +32,7 @@ import {
   poppins_600,
 } from "@/lib/config/font.config";
 import Button from "@/components/atoms/form/Button";
+import { logger } from "@/lib/logger";
 
 export default function PublicEducatorPage({ params, educator: educatorProp }) {
   const { profileid } = use(params);
@@ -97,7 +98,7 @@ export default function PublicEducatorPage({ params, educator: educatorProp }) {
           }
         }
       } catch (e) {
-        console.error("Failed to load public educator profile:", e);
+        logger.error("Failed to load public educator profile:", e?.message);
         setError(true);
       } finally {
         setLoading(false);

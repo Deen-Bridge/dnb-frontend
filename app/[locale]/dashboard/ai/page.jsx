@@ -25,6 +25,7 @@ import {
   poppins_600,
 } from "@/lib/config/font.config";
 import { useAiLayout } from "./context";
+import { logger } from "@/lib/logger";
 
 const markdownComponents = {
   p: ({ children }) => (
@@ -126,7 +127,7 @@ function Dashboard({ chatData, onChatUpdate, onOpenSidebar }) {
           setMessages(history);
         }
       } catch (error) {
-        console.error("Error loading user data:", error);
+        logger.error("Error loading user data:", error?.message);
       }
     };
     load();
@@ -177,7 +178,7 @@ function Dashboard({ chatData, onChatUpdate, onOpenSidebar }) {
         },
       });
     } catch (error) {
-      console.error("Error getting AI response:", error);
+      logger.error("Error getting AI response:", error?.message);
       toast.error(
         error.message || "Failed to get AI response. Please try again."
       );

@@ -52,6 +52,7 @@ import { poppins_400, poppins_500, poppins_600 } from "@/lib/config/font.config"
 import { AnnouncementAnalytics } from "@/components/admin/announcement-analytics";
 import { toast } from "sonner";
 import { sanitizeAnnouncementHtml, sanitizeAnnouncementUrl } from "@/lib/security/sanitize-announcement-html";
+import { logger } from "@/lib/logger";
 
 const DRAFT_KEY = "dnb-announcement-draft";
 
@@ -79,7 +80,7 @@ function loadDraft() {
     const raw = localStorage.getItem(DRAFT_KEY);
     return raw ? JSON.parse(raw) : null;
   } catch (error) {
-    console.warn("Unable to load the saved announcement draft:", error);
+    logger.warn("Unable to load the saved announcement draft:", error?.message);
     return null;
   }
 }
@@ -89,7 +90,7 @@ function saveDraft(data) {
   try {
     localStorage.setItem(DRAFT_KEY, JSON.stringify({ ...data, savedAt: new Date().toISOString() }));
   } catch (error) {
-    console.error("Unable to save the announcement draft:", error);
+    logger.error("Unable to save the announcement draft:", error?.message);
     return false;
   }
   return true;
@@ -100,7 +101,7 @@ function clearDraft() {
   try {
     localStorage.removeItem(DRAFT_KEY);
   } catch (error) {
-    console.error("Unable to remove the saved announcement draft:", error);
+    logger.error("Unable to remove the saved announcement draft:", error?.message);
     return false;
   }
   return true;

@@ -13,6 +13,7 @@ import { ExternalLink } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { poppins_500 } from "@/lib/config/font.config";
 import { PageShell } from "@/components/ui/page-shell";
+import { logger } from "@/lib/logger";
 const ProfilePage = ({ params }) => {
   const { profileid } = use(params);
   const [selectedTab, setSelectedTab] = useState("courses");
@@ -28,7 +29,7 @@ const ProfilePage = ({ params }) => {
       setUser(res?.user || null);
       setLoading(false);
     } catch (e) {
-      console.log(e);
+      logger.error("Failed to load profile:", e?.message);
       setErr(true);
       setLoading(false);
     }

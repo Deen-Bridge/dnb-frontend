@@ -25,6 +25,7 @@ import {
   poppins_500,
   poppins_600,
 } from "@/lib/config/font.config";
+import { logger } from "@/lib/logger";
 
 export default function Page({ params }) {
   const router = useRouter();
@@ -75,7 +76,7 @@ export default function Page({ params }) {
         const current = convos.find((conv) => conv._id === room);
         setCurrentConversation(current);
       } catch (err) {
-        console.log("Error loading conversations:", err);
+        logger.error("Error loading conversations:", err?.message);
       }
     };
     loadConversations();
@@ -106,7 +107,7 @@ export default function Page({ params }) {
           setUserCache((prev) => ({ ...prev, [otherId]: res.user }));
         }
       } catch (error) {
-        console.log("Failed to fetch other participant info:", error);
+        logger.error("Failed to fetch other participant info:", error?.message);
       }
     };
     fetchOtherParticipant();
@@ -123,7 +124,7 @@ export default function Page({ params }) {
           const res = await getUserById(id);
           return [id, res?.user];
         } catch (error) {
-          console.log("Failed to fetch sender info:", error);
+          logger.error("Failed to fetch sender info:", error?.message);
           return null;
         }
       })
@@ -158,7 +159,7 @@ export default function Page({ params }) {
       await sendMessage(room, user._id, newMessage);
       setNewMessage("");
     } catch (error) {
-      console.log("Failed to send message:", error);
+      logger.error("Failed to send message:", error?.message);
       toast.error("Failed to send message. Please try again.");
     }
   };

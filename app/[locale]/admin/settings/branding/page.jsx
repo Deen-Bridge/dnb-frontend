@@ -39,6 +39,7 @@ import {
 import { cn } from "@/lib/utils";
 import { adminToastSuccess, adminToastError } from "@/lib/utils/admin-toast";
 import { poppins_400, poppins_500, poppins_600 } from "@/lib/config/font.config";
+import { logger } from "@/lib/logger";
 
 // Preset accent colors
 const ACCENT_COLORS = [
@@ -111,7 +112,7 @@ export default function BrandingSettingsPage() {
         emailLogo: "https://example.com/uploaded-logo.png",
       }));
     } catch (error) {
-      console.error("Upload failed:", error);
+      logger.error("Upload failed:", error?.message);
       adminToastError({
         title: "Failed to upload logo. Please try again.",
         action: { label: "Retry", onClick: () => handleLogoUpload(e) },
