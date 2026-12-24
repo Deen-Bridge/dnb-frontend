@@ -74,4 +74,8 @@ export const API_ENDPOINTS = {
     summary: "/api/earnings",
     statement: "/api/earnings/statement",
   },
+  broadcasts: {
+    activeEmergency: "/api/admin/broadcasts/emergency/active",
+    emergencyStream: "/api/admin/broadcasts/emergency/stream",
+  },
 } as const;

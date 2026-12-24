@@ -25,15 +25,20 @@ export default function useEmergencyBroadcast() {
   const [broadcast, setBroadcast] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isSending, setIsSending] = useState(false);
+  const [isUnavailable, setIsUnavailable] = useState(false);
   const [error, setError] = useState(null);
 
   const refresh = useCallback(async () => {
     setError(null);
     try {
-      const { broadcast: active } = await getActiveEmergencyBroadcast();
-      setBroadcast(active);
-      return active;
+      const data = await getActiveEmergencyBroadcast();
+      setIsUnavailable(data?.available === false);
+      setBroadcast(data?.broadcast ?? null);
+      return data?.broadcast ?? null;
     } catch (err) {
+      if (err?.response?.status === 503 || err?.response?.data?.available === false) {
+        setIsUnavailable(true);
+      }
       setError(err?.message || "Failed to load emergency broadcast");
       return null;
     } finally {
@@ -47,10 +52,16 @@ export default function useEmergencyBroadcast() {
       setIsLoading(true);
       setError(null);
       try {
-        const { broadcast: active } = await getActiveEmergencyBroadcast();
-        if (!cancelled) setBroadcast(active);
+        const data = await getActiveEmergencyBroadcast();
+        if (!cancelled) {
+          setIsUnavailable(data?.available === false);
+          setBroadcast(data?.broadcast ?? null);
+        }
       } catch (err) {
         if (!cancelled) {
+          if (err?.response?.status === 503 || err?.response?.data?.available === false) {
+            setIsUnavailable(true);
+          }
           setError(err?.message || "Failed to load emergency broadcast");
         }
       } finally {
@@ -68,41 +79,54 @@ export default function useEmergencyBroadcast() {
    *
    * @param {{template: string, title: string, body?: string, etaAt?: string|null, affectedAreas?: string[]}} payload
    */
-  const send = useCallback(async (payload) => {
-    setIsSending(true);
-    try {
-      const { broadcast: next } = await sendEmergencyBroadcast(payload);
-      setBroadcast(next);
-      toast.success("Emergency broadcast sent — learners are seeing it now.");
-      return next;
-    } catch (err) {
-      toast.error(err?.message || "Couldn't send the emergency broadcast");
-      throw err;
-    } finally {
-      setIsSending(false);
-    }
-  }, []);
+  const send = useCallback(
+    async (payload) => {
+      setIsSending(true);
+      try {
+        const { broadcast: next } = await sendEmergencyBroadcast({
+          ...payload,
+          ...(broadcast ? { replaceActive: true, expectedVersion: broadcast.version } : {}),
+        });
+        setIsUnavailable(false);
+        setBroadcast(next);
+        toast.success("Emergency broadcast sent — learners are seeing it now.");
+        return next;
+      } catch (err) {
+        if (err?.response?.status === 503) setIsUnavailable(true);
+        toast.error(err?.message || "Couldn't send the emergency broadcast");
+        throw err;
+      } finally {
+        setIsSending(false);
+      }
+    },
+    [broadcast]
+  );
 
   /** Resolve / dismiss the active emergency broadcast. */
   const clear = useCallback(async () => {
     setIsSending(true);
     try {
-      await clearEmergencyBroadcast();
+      await clearEmergencyBroadcast({
+        ...(broadcast?.version !== undefined ? { expectedVersion: broadcast.version } : {}),
+        ...(broadcast?.id ? { expectedId: broadcast.id } : {}),
+      });
       setBroadcast(null);
       toast.success("Emergency broadcast resolved.");
       return null;
     } catch (err) {
+      if (err?.response?.status === 503) setIsUnavailable(true);
       toast.error(err?.message || "Couldn't resolve the emergency broadcast");
       throw err;
     } finally {
       setIsSending(false);
     }
-  }, []);
+  }, [broadcast]);
 
   return {
     broadcast,
     isLoading,
     isSending,
+    isUnavailable,
     error,
     send,
     clear,
