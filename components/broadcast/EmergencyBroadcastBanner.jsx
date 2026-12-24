@@ -20,14 +20,16 @@
 import { useCallback, useEffect, useState } from "react";
 import { AlertTriangle, Clock, X } from "lucide-react";
 import {
+  EMERGENCY_CHANNEL_NAME,
+  EMERGENCY_POLL_INTERVAL_MS,
   getActiveEmergencyBroadcast,
   labelForAreas,
 } from "@/lib/actions/admin-emergency-broadcast";
 import { cn } from "@/lib/utils";
 import { poppins_400, poppins_500, poppins_600 } from "@/lib/config/font.config";
 
-/** Poll cadence for propagating a send to already-open tabs. */
-const POLL_INTERVAL_MS = 60_000;
+/** Poll cadence for propagating a send to already-open tabs when SSE is unavailable. */
+const POLL_INTERVAL_MS = EMERGENCY_POLL_INTERVAL_MS;
 
 /** Format an ISO ETA into a short, human "resolved by" label. */
 function formatEta(iso) {
@@ -61,9 +63,37 @@ export default function EmergencyBroadcastBanner() {
     const id = setInterval(fetchActive, POLL_INTERVAL_MS);
     const onFocus = () => fetchActive();
     window.addEventListener("focus", onFocus);
+
+    let channel = null;
+    if (typeof window.BroadcastChannel === "function") {
+      channel = new window.BroadcastChannel(EMERGENCY_CHANNEL_NAME);
+      channel.onmessage = (event) => {
+        if (event?.data && "broadcast" in event.data) {
+          setBroadcast(event.data.broadcast);
+        }
+      };
+    }
+
+    let eventSource = null;
+    if (typeof window.EventSource === "function") {
+      eventSource = new window.EventSource("/api/admin/broadcasts/emergency/stream");
+      const onStreamPayload = (event) => {
+        try {
+          const parsed = JSON.parse(event.data);
+          if ("broadcast" in parsed) setBroadcast(parsed.broadcast);
+        } catch {
+          // Ignore malformed SSE frame.
+        }
+      };
+      eventSource.addEventListener("snapshot", onStreamPayload);
+      eventSource.addEventListener("update", onStreamPayload);
+    }
+
     return () => {
       clearInterval(id);
       window.removeEventListener("focus", onFocus);
+      if (channel) channel.close();
+      if (eventSource) eventSource.close();
     };
   }, [fetchActive]);
 

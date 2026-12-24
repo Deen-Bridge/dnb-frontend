@@ -74,7 +74,7 @@ const TEMPLATE_META = {
 };
 
 function EmergencyBroadcastContent() {
-  const { broadcast, isSending, send, clear } = useEmergencyBroadcast();
+  const { broadcast, isSending, isUnavailable, send, clear } = useEmergencyBroadcast();
 
   const [template, setTemplate] = useState(null);
   const [title, setTitle] = useState("");
@@ -140,6 +140,15 @@ function EmergencyBroadcastContent() {
         title="Emergency broadcast"
         subtitle="Fire a one-click incident alert to every learner. Immediate send — no scheduling."
       />
+
+      {isUnavailable ? (
+        <div
+          role="status"
+          className="rounded-2xl border border-amber-500/40 bg-amber-500/10 p-4 text-xs text-amber-800"
+        >
+          Emergency broadcast control plane is currently unavailable. Sending and clearing alerts are disabled until durable persistence recovers.
+        </div>
+      ) : null}
 
       {/* Active alert banner (admin view) */}
       {broadcast ? (
@@ -315,7 +324,7 @@ function EmergencyBroadcastContent() {
             <Button
               type="button"
               variant="destructive"
-              disabled={!canPrepare || isSending}
+              disabled={!canPrepare || isSending || isUnavailable}
               onClick={() => {
                 setConfirmText("");
                 setConfirmOpen(true);
